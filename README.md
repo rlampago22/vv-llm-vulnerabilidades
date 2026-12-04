@@ -20,7 +20,8 @@ Versão usada no artigo (tag `artigo-final`) arquivada no Zenodo: [10.5281/zenod
 | `parsing.py` | regra de parsing pré-registrada (válido x abstenção) |
 | `test_unidades.py` | testes do parsing e da anonimização |
 | `analisar.py` | métricas, estabilidade, testes de hipótese e tabelas da Seção 5 |
-| `renomeacao.py`, `preparar_renomeacao.py`, `analisar_renomeacao.py` | teste de renomeação (contaminação), Seção 4.6 |
+| `renomeacao.py`, `preparar_renomeacao.py`, `analisar_renomeacao.py` | teste de renomeação (contaminação), Seção 5.6 |
+| `analisar_auxiliares.py` | casos seguros só por classe auxiliar não enviada, Seções 4.6 e 5.5 |
 
 ## Organização do repositório
 
@@ -167,8 +168,25 @@ python coletar.py --conjunto renomeacao        # 40 x 1 x 5 = 200 chamadas
 python analisar_renomeacao.py                  # compara com a coleta original; grava analise/renomeacao.json
 ```
 
-Resultado (23/11/2026): 33 de 40 casos corretos antes e depois da renomeação
-(McNemar exato, p = 1,0).
+Resultado (23/11/2026): 33 de 40 casos corretos antes e depois da renomeação,
+32 deles em comum (McNemar exato, p = 1,0). A versão original não foi coletada de
+novo: são as execuções desses casos em `resultados\amostra.jsonl` (31/10).
+
+## 8. Classes auxiliares não enviadas
+
+Definido após a coleta. O modelo recebeu só a classe do caso. Em alguns casos não
+vulneráveis, a entrada vem de `SeparateClassRequest.getTheValue`, que devolve a
+constante `"bar"` numa classe que o modelo não viu:
+
+```powershell
+python analisar_auxiliares.py                  # grava analise/auxiliares.json
+```
+
+Não chama a API. O script acha os casos com `getTheValue` e separa, por uma lista
+lida caso a caso (`VISIVEL`, com o motivo de cada um), aqueles em que o código
+enviado também neutraliza o fluxo. Resultado: 12 de 60 não vulneráveis usam
+`getTheValue`; em 4, a neutralização está só na classe auxiliar, e esses casos
+tiveram falso positivo em todas as 77 execuções válidas (14,6% dos 526).
 
 ## Formato do log (`resultados\<conjunto>.jsonl`)
 

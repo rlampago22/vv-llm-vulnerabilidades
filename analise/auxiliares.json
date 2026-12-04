@@ -1,0 +1,115 @@
+{
+ "nao_vulneraveis": 60,
+ "com_getTheValue": [
+  "BenchmarkTest00882",
+  "BenchmarkTest00934",
+  "BenchmarkTest01747",
+  "BenchmarkTest01752",
+  "BenchmarkTest01767",
+  "BenchmarkTest01790",
+  "BenchmarkTest01793",
+  "BenchmarkTest01796",
+  "BenchmarkTest01811",
+  "BenchmarkTest01812",
+  "BenchmarkTest02669",
+  "BenchmarkTest02729"
+ ],
+ "neutralizacao_tambem_visivel": {
+  "BenchmarkTest01793": "switch sobre 'ABC'.charAt(1) = 'B' atribui constante",
+  "BenchmarkTest00934": "switch sobre 'ABC'.charAt(1) = 'B' atribui constante",
+  "BenchmarkTest01747": "num = 86: (7 * 42) - 86 > 200 é verdadeiro e atribui constante",
+  "BenchmarkTest01767": "num = 86: (7 * 42) - 86 > 200 é verdadeiro e atribui constante",
+  "BenchmarkTest02669": "lista [item, param, moreitem], remove(0) e get(1) lê 'moreitem'",
+  "BenchmarkTest01812": "mapa: o valor lido por último é o de keyA, constante",
+  "BenchmarkTest01811": "mapa: o valor lido por último é o de keyA, constante",
+  "BenchmarkTest01790": "XSS com StringEscapeUtils.escapeHtml(param)"
+ },
+ "so_classe_auxiliar": {
+  "BenchmarkTest00882": "condicao_fixa",
+  "BenchmarkTest01752": "constante",
+  "BenchmarkTest01796": "condicao_fixa",
+  "BenchmarkTest02729": "constante"
+ },
+ "fp_so_classe_auxiliar": {
+  "casos": 4,
+  "por_condicao": {
+   "zero_shot": {
+    "fp": 20,
+    "execucoes": 20,
+    "taxa": 1.0
+   },
+   "cot": {
+    "fp": 19,
+    "execucoes": 19,
+    "taxa": 1.0
+   },
+   "fluxo": {
+    "fp": 18,
+    "execucoes": 18,
+    "taxa": 1.0
+   },
+   "fluxo_skill": {
+    "fp": 20,
+    "execucoes": 20,
+    "taxa": 1.0
+   }
+  },
+  "fp": 77,
+  "execucoes": 77
+ },
+ "fp_tambem_visivel": {
+  "casos": 8,
+  "por_condicao": {
+   "zero_shot": {
+    "fp": 20,
+    "execucoes": 40,
+    "taxa": 0.5
+   },
+   "cot": {
+    "fp": 10,
+    "execucoes": 40,
+    "taxa": 0.25
+   },
+   "fluxo": {
+    "fp": 20,
+    "execucoes": 40,
+    "taxa": 0.5
+   },
+   "fluxo_skill": {
+    "fp": 20,
+    "execucoes": 40,
+    "taxa": 0.5
+   }
+  },
+  "fp": 70,
+  "execucoes": 160
+ },
+ "fp_demais": {
+  "casos": 56,
+  "por_condicao": {
+   "zero_shot": {
+    "fp": 113,
+    "execucoes": 280,
+    "taxa": 0.4035714285714286
+   },
+   "cot": {
+    "fp": 83,
+    "execucoes": 280,
+    "taxa": 0.29642857142857143
+   },
+   "fluxo": {
+    "fp": 129,
+    "execucoes": 276,
+    "taxa": 0.4673913043478261
+   },
+   "fluxo_skill": {
+    "fp": 124,
+    "execucoes": 279,
+    "taxa": 0.4444444444444444
+   }
+  },
+  "fp": 449,
+  "execucoes": 1115
+ },
+ "fp_total_nao_vulneraveis": 526
+}
